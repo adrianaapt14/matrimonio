@@ -48,11 +48,11 @@
   .sobre svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;display:block}
   .sombra-piso{position:absolute;left:4%;right:4%;bottom:-7%;height:18%;border-radius:50%;z-index:0;
     background:radial-gradient(ellipse,rgba(50,35,20,.28),rgba(50,35,20,0) 70%);filter:blur(8px)}
-  .interior{position:absolute;inset:0;z-index:1;border-radius:7px;background:var(--env-osc);overflow:hidden;
-    box-shadow:0 1px 1px rgba(40,25,10,.22),0 10px 22px -4px rgba(40,25,10,.38),0 30px 55px -20px rgba(40,25,10,.4)}
-  .bolsillo{clip-path:inset(0 round 7px)}
-  .solapa .frente svg{clip-path:inset(0 round 7px 7px 0 0)}
-  .borde-papel{position:absolute;inset:0;z-index:6;border-radius:7px;pointer-events:none;
+  .interior{position:absolute;inset:0;z-index:1;border-radius:2px;background:var(--env-osc);overflow:hidden;
+    box-shadow:1px 2px 2px rgba(35,20,8,.25),6px 12px 18px -4px rgba(35,20,8,.32),16px 30px 44px -14px rgba(35,20,8,.36)}
+  .bolsillo{clip-path:inset(0 round 2px)}
+  .solapa .frente svg{clip-path:inset(0 round 2px 2px 0 0)}
+  .borde-papel{position:absolute;inset:0;z-index:6;border-radius:2px;pointer-events:none;
     box-shadow:inset 0 0 0 1px rgba(255,255,255,.28),inset 0 -2px 3px rgba(60,40,20,.10),inset 0 2px 2px rgba(255,255,255,.25)}
   .interior::before{content:"";position:absolute;left:3.5%;right:3.5%;top:3%;height:58%;background:var(--forro);opacity:.9}
   .interior::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.10),rgba(0,0,0,0) 30%)}
@@ -82,7 +82,7 @@
   .solapa.atras{z-index:1}
 
   .sello{position:absolute;left:50%;top:59%;z-index:7;width:calc(var(--w) * .22);height:calc(var(--w) * .22);
-    transform:translate(-50%,-50%);filter:drop-shadow(0 3px 3px rgba(60,20,10,.35));transition:filter .3s}
+    transform:translate(-50%,-50%);filter:drop-shadow(1px 2px 1.5px rgba(50,18,8,.45)) drop-shadow(4px 8px 7px rgba(40,15,5,.35));transition:filter .3s}
   .sello .mitad{position:absolute;inset:0;transition:transform .8s cubic-bezier(.3,.7,.3,1),opacity .6s ease .15s}
   .sello .mitad.izq{clip-path:polygon(0 0,52% 0,47% 30%,54% 55%,46% 78%,51% 100%,0 100%)}
   .sello .mitad.der{clip-path:polygon(52% 0,100% 0,100% 100%,51% 100%,46% 78%,54% 55%,47% 30%)}
@@ -210,17 +210,20 @@
       <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="gg"/></feMerge>
     </filter>
     <filter id="suave"><feGaussianBlur stdDeviation="2.2"/></filter>
-    <filter id="difuso" x="-10%" y="-10%" width="120%" height="130%"><feGaussianBlur stdDeviation="9"/></filter>
+    <filter id="difuso" x="-10%" y="-10%" width="120%" height="130%"><feGaussianBlur stdDeviation="5"/></filter>
     <filter id="sombraArriba" x="-5%" y="-20%" width="110%" height="130%">
       <feDropShadow dx="0" dy="-3" stdDeviation="7" flood-color="#46321a" flood-opacity=".2"/>
     </filter>
     <filter id="papelGrano" x="0" y="0" width="100%" height="100%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.012 0.05" numOctaves="4" seed="5" result="t1"/>
-      <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="9" result="t2"/>
-      <feComposite in="t1" in2="t2" operator="arithmetic" k2=".55" k3=".45" result="t"/>
-      <feDiffuseLighting in="t" surfaceScale="2" lighting-color="#ffffff" result="l"><feDistantLight azimuth="235" elevation="62"/></feDiffuseLighting>
-      <feComposite in="SourceGraphic" in2="l" operator="arithmetic" k1=".6" k2=".42" result="m"/>
-      <feComposite in="m" in2="SourceGraphic" operator="in"/>
+      <feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="5" seed="7" result="t1"/>
+      <feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="2" seed="3" result="t2"/>
+      <feComposite in="t1" in2="t2" operator="arithmetic" k2=".62" k3=".38" result="t"/>
+      <feDiffuseLighting in="t" surfaceScale="2.8" lighting-color="#ffffff" result="l"><feDistantLight azimuth="225" elevation="55"/></feDiffuseLighting>
+      <feComposite in="SourceGraphic" in2="l" operator="arithmetic" k1=".6" k2=".44" result="m"/>
+      <feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="21" result="f"/>
+      <feColorMatrix in="f" values="0 0 0 0 .5  0 0 0 0 .42  0 0 0 0 .32  40 0 0 0 -31.6" result="motas"/>
+      <feComposite in="motas" in2="m" operator="over" result="m2"/>
+      <feComposite in="m2" in2="SourceGraphic" operator="in"/>
     </filter>
     <linearGradient id="gLado" x1="0" y1="0" x2="1" y2="0"><stop offset="0" style="stop-color:var(--env-claro)"/><stop offset="1" style="stop-color:var(--env)"/></linearGradient>
     <linearGradient id="gLado2" x1="1" y1="0" x2="0" y2="0"><stop offset="0" style="stop-color:var(--env-claro)"/><stop offset="1" style="stop-color:var(--env)"/></linearGradient>
@@ -265,7 +268,7 @@
       <path d="M2,702 L458,352 Q500,322 542,352 L998,702" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="1.4" vector-effect="non-scaling-stroke"/>
     </svg>
     <svg class="solapa-sombra" id="solapaSombra" viewBox="0 0 1000 704" preserveAspectRatio="none">
-      <path d="M0,0 L1000,0 L548,402 Q500,446 452,402 Z" transform="translate(0,10)" fill="rgba(70,50,25,.28)" filter="url(#difuso)"/>
+      <path d="M0,0 L1000,0 L548,402 Q500,446 452,402 Z" transform="translate(6,8)" fill="rgba(50,32,14,.34)" filter="url(#difuso)"/>
     </svg>
     <div class="solapa" id="solapa">
       <div class="cara frente"><svg viewBox="0 0 1000 440" preserveAspectRatio="none">
