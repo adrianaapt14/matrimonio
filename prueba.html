@@ -240,27 +240,32 @@
     <linearGradient id="ceraHundido" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f1c0e"/><stop offset=".5" stop-color="#9a4b31" stop-opacity=".3"/><stop offset="1" stop-color="#eaa886"/></linearGradient>
     <filter id="granoCera"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="n"/><feColorMatrix in="n" values="0 0 0 0 .2  0 0 0 0 .08  0 0 0 0 .04  0 0 0 .16 -.03" result="g"/><feComposite in="g" in2="SourceGraphic" operator="in" result="gg"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="gg"/></feMerge></filter>
     <filter id="ceraRelieve" x="-25%" y="-25%" width="150%" height="150%">
-      <feTurbulence type="fractalNoise" baseFrequency=".024" numOctaves="2" seed="17" result="t"/>
-      <feDisplacementMap in="SourceGraphic" in2="t" scale="15" xChannelSelector="R" yChannelSelector="G" result="d"/>
-      <feGaussianBlur in="d" stdDeviation="3.6" result="b"/>
-      <feDiffuseLighting in="b" surfaceScale="10" diffuseConstant="1.1" lighting-color="#ffffff" result="dl"><feDistantLight azimuth="225" elevation="48"/></feDiffuseLighting>
-      <feComposite in="d" in2="dl" operator="arithmetic" k1="1.05" k2=".1" result="sh"/>
-      <feSpecularLighting in="b" surfaceScale="10" specularConstant=".7" specularExponent="20" lighting-color="#ffe2d2" result="sp"><feDistantLight azimuth="225" elevation="42"/></feSpecularLighting>
-      <feComposite in="sp" in2="d" operator="in" result="sp2"/>
+      <feGaussianBlur in="SourceAlpha" stdDeviation="3.2" result="b"/>
+      <feDiffuseLighting in="b" surfaceScale="9" diffuseConstant="1.1" lighting-color="#ffffff" result="dl"><feDistantLight azimuth="225" elevation="48"/></feDiffuseLighting>
+      <feComposite in="SourceGraphic" in2="dl" operator="arithmetic" k1="1.05" k2=".1" result="sh"/>
+      <feSpecularLighting in="b" surfaceScale="9" specularConstant=".65" specularExponent="20" lighting-color="#ffe2d2" result="sp"><feDistantLight azimuth="225" elevation="42"/></feSpecularLighting>
+      <feComposite in="sp" in2="SourceGraphic" operator="in" result="sp2"/>
       <feComposite in="sp2" in2="sh" operator="arithmetic" k2=".7" k3="1" result="m"/>
-      <feComposite in="m" in2="d" operator="in"/>
+      <feComposite in="m" in2="SourceGraphic" operator="in"/>
+    </filter>
+    <filter id="anilloRelieve" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="1.1" result="b"/>
+      <feDiffuseLighting in="b" surfaceScale="4" diffuseConstant="1.1" lighting-color="#ffffff" result="dl"><feDistantLight azimuth="225" elevation="50"/></feDiffuseLighting>
+      <feComposite in="SourceGraphic" in2="dl" operator="arithmetic" k1="1.05" k2=".1" result="sh"/>
+      <feComposite in="sh" in2="SourceGraphic" operator="in"/>
     </filter>
     <symbol id="selloSym" viewBox="0 0 120 120">
       <g filter="url(#granoCera)">
-        <circle cx="60" cy="60" r="53" fill="url(#ceraBase)" filter="url(#ceraRelieve)"/>
-        <circle cx="60" cy="60" r="42" fill="none" stroke="url(#ceraBorde)" stroke-width="8.5"/>
-        <circle cx="60" cy="60" r="37.6" fill="url(#ceraCampo)"/>
-        <circle cx="60" cy="60" r="37.6" fill="none" stroke="url(#ceraHundido)" stroke-width="1.6"/>
-        <circle cx="60" cy="60" r="46.4" fill="none" stroke="#4a1a0c" stroke-width=".9" opacity=".35"/>
-        <use href="#logoYA" transform="translate(37.44 33.93) scale(0.1210)" fill="#4a1a0c" stroke="#4a1a0c" stroke-width="3.4" stroke-linejoin="round" opacity=".55"/>
-        <use href="#logoYA" transform="translate(36.44 32.93) scale(0.1210)" fill="#eba98a" stroke="#eba98a" stroke-width="3.4" stroke-linejoin="round" opacity=".8"/>
-        <use href="#logoYA" transform="translate(36.84 33.33) scale(0.1210)" fill="#ad5e3f" stroke="#ad5e3f" stroke-width="3" stroke-linejoin="round"/>
-        <ellipse cx="42" cy="31" rx="15" ry="5.5" fill="#fff" opacity=".2" transform="rotate(-32 42 31)" filter="url(#suave)"/>
+        <path d="M113.77 60.00L114.16 61.89 114.29 63.80 114.15 65.69 113.77 67.56 113.19 69.38 112.43 71.14 111.53 72.85 110.52 74.49 109.43 76.06 108.28 77.57 107.09 79.03 105.87 80.42 104.64 81.77 103.40 83.07 102.17 84.34 100.96 85.59 99.79 86.84 98.68 88.10 97.64 89.41 96.67 90.77 95.77 92.21 94.93 93.73 94.12 95.33 93.31 97.00 92.47 98.69 91.54 100.37 90.51 101.99 89.33 103.48 87.98 104.78 86.48 105.86 84.81 106.67 83.02 107.20 81.13 107.46 79.18 107.48 77.22 107.31 75.27 107.01 73.38 106.65 71.55 106.32 69.79 106.08 68.11 105.98 66.47 106.05 64.87 106.31 63.27 106.75 61.65 107.34 60.00 108.03 58.30 108.77 56.54 109.50 54.73 110.16 52.87 110.71 50.99 111.11 49.09 111.35 47.19 111.39 45.30 111.26 43.45 110.94 41.64 110.45 39.88 109.81 38.18 109.01 36.56 108.06 35.02 106.99 33.57 105.78 32.22 104.45 30.98 103.02 29.85 101.50 28.80 99.93 27.84 98.32 26.93 96.73 26.04 95.17 25.13 93.67 24.16 92.27 23.10 90.96 21.93 89.75 20.62 88.61 19.19 87.53 17.66 86.46 16.07 85.36 14.49 84.20 12.97 82.94 11.60 81.55 10.44 80.03 9.53 78.37 8.93 76.59 8.63 74.73 8.64 72.80 8.92 70.86 9.41 68.92 10.05 67.02 10.78 65.17 11.51 63.39 12.19 61.67 12.77 60.00 13.22 58.37 13.53 56.75 13.70 55.13 13.76 53.50 13.72 51.84 13.63 50.14 13.53 48.41 13.43 46.65 13.37 44.85 13.37 43.03 13.44 41.19 13.60 39.34 13.86 37.50 14.22 35.66 14.70 33.84 15.31 32.07 16.06 30.36 16.97 28.74 18.05 27.23 19.30 25.85 20.72 24.63 22.28 23.57 23.96 22.68 25.73 21.94 27.55 21.32 29.36 20.78 31.14 20.28 32.85 19.74 34.46 19.13 35.98 18.39 37.40 17.49 38.75 16.42 40.05 15.19 41.35 13.84 42.67 12.40 44.06 10.95 45.54 9.57 47.12 8.32 48.80 7.29 50.57 6.51 52.42 6.03 54.31 5.87 56.22 6.00 58.13 6.40 60.00 7.03 61.82 7.83 63.58 8.74 65.29 9.71 66.93 10.69 68.53 11.65 70.09 12.55 71.62 13.39 73.14 14.17 74.66 14.88 76.18 15.54 77.71 16.16 79.26 16.74 80.83 17.29 82.43 17.81 84.07 18.31 85.74 18.80 87.46 19.29 89.21 19.79 90.99 20.34 92.76 20.95 94.51 21.67 96.20 22.51 97.79 23.51 99.22 24.68 100.47 26.04 101.51 27.56 102.33 29.25 102.92 31.05 103.31 32.94 103.54 34.86 103.66 36.78 103.75 38.66 103.87 40.47 104.08 42.19 104.44 43.82 104.98 45.38 105.72 46.89 106.64 48.37 107.71 49.86 108.88 51.38 110.07 52.96 111.22 54.62 112.26 56.35 113.13 58.14Z" fill="url(#ceraBase)" filter="url(#ceraRelieve)"/>
+        <circle cx="60" cy="60" r="41.2" fill="none" stroke="#a9583c" stroke-width="6" filter="url(#anilloRelieve)"/>
+        <circle cx="60" cy="60" r="38.2" fill="url(#ceraCampo)"/>
+        <circle cx="60" cy="60" r="38.2" fill="none" stroke="url(#ceraHundido)" stroke-width="1.4"/>
+        <circle cx="60" cy="60" r="34.6" fill="none" stroke="#eaa886" stroke-width=".7" opacity=".55" transform="translate(.4 .4)"/>
+        <circle cx="60" cy="60" r="34.6" fill="none" stroke="#4f1c0e" stroke-width=".7" opacity=".6"/>
+        <use href="#logoYA" transform="translate(38.94 35.53) scale(0.1135)" fill="#4a1a0c" stroke="#4a1a0c" stroke-width="3.4" stroke-linejoin="round" opacity=".55"/>
+        <use href="#logoYA" transform="translate(37.94 34.53) scale(0.1135)" fill="#eba98a" stroke="#eba98a" stroke-width="3.4" stroke-linejoin="round" opacity=".8"/>
+        <use href="#logoYA" transform="translate(38.34 34.93) scale(0.1135)" fill="#ad5e3f" stroke="#ad5e3f" stroke-width="3" stroke-linejoin="round"/>
+        <ellipse cx="42" cy="31" rx="15" ry="5.5" fill="#fff" opacity=".18" transform="rotate(-32 42 31)" filter="url(#suave)"/>
       </g>
     </symbol>
   </defs>
