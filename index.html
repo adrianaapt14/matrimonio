@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>Adriana &amp; Yonathan · 25.03.27</title>
-<meta property="og:title" content="Adriana &amp; Yonathan · 25.03.27">
+<title>Yonathan y Adri · 25.03.27</title>
+<meta property="og:title" content="Yonathan y Adri · 25.03.27">
 <meta property="og:description" content="Tienes una invitación. Ábrela para confirmar tu asistencia.">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -521,6 +521,7 @@ function iniciar(){
   var OPC = [[FIESTA,'Jupá (ceremonia) y fiesta'],[CEREMONIA,'Solo Jupá (ceremonia)'],[NO,'No podré asistir']];
   var estado = {};
   function gracias(n){ return n > 1 ? '¡Gracias! Estamos muy emocionados de celebrar con ustedes.' : '¡Gracias! Estamos muy emocionados de celebrar contigo.'; }
+  function PL(){ return (DATA.nombres || []).length > 1; }
   function extranar(){ return (DATA.nombres || []).length > 1 ? 'Gracias por avisarnos, los vamos a echar de menos.' : 'Gracias por avisarnos, te vamos a echar de menos.'; }
 
   function el(tag, cls, txt){ var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
@@ -556,7 +557,7 @@ function iniciar(){
 
   function verRespuesta(nueva){
     var c = $('caja'); c.innerHTML = '';
-    c.appendChild(el('h2', null, nueva === true ? '¡Respuesta enviada!' : 'Tu respuesta'));
+    c.appendChild(el('h2', null, nueva === true ? '¡Respuesta enviada!' : (PL() ? 'Su respuesta' : 'Tu respuesta')));
     c.appendChild(el('p','sub', cuantos() ? gracias(cuantos()) : extranar()));
     var r = el('div','resumen');
     (DATA.previas || []).forEach(function(p){
@@ -579,15 +580,15 @@ function iniciar(){
   // ---- Formulario (cada invitado se cierra al completarlo)
   function construir(editar){
     var box = $('rsvp'); box.innerHTML = '';
-    box.appendChild(el('h3','rsvp-tit','Confirma tu asistencia'));
+    box.appendChild(el('h3','rsvp-tit', DATA.ok && PL() ? 'Confirmen su asistencia' : 'Confirma tu asistencia'));
     if (!DATA.ok) { box.appendChild(el('p','sub','Para confirmar, usa el link personal que te llegó por correo.')); return; }
-    if (DATA.cerrado) { box.appendChild(el('p','sub','El plazo para confirmar terminó el ' + DATA.fechaLimite + '. Si necesitas cambiar algo, escríbenos.')); return; }
+    if (DATA.cerrado) { box.appendChild(el('p','sub','El plazo para confirmar terminó el ' + DATA.fechaLimite + (PL() ? '. Si necesitan cambiar algo, escríbannos.' : '. Si necesitas cambiar algo, escríbenos.'))); return; }
     if (respondio() && !editar) {
-      box.appendChild(el('p','sub','Puedes cambiar tu respuesta hasta el ' + DATA.fechaLimite + '.'));
+      box.appendChild(el('p','sub',(PL() ? 'Pueden cambiar su respuesta' : 'Puedes cambiar tu respuesta') + ' hasta el ' + DATA.fechaLimite + '.'));
       var b0 = el('button','enviar','Cambiar respuesta'); b0.type = 'button'; b0.onclick = function(){ construir(true); };
       box.appendChild(b0); return;
     }
-    box.appendChild(el('p','sub','Por favor responde antes del ' + DATA.fechaLimite));
+    box.appendChild(el('p','sub',(PL() ? 'Por favor respondan' : 'Por favor responde') + ' antes del ' + DATA.fechaLimite));
     var previas = {}; (DATA.previas || []).forEach(function(p){ previas[p.nombre] = p; });
     var bloques = [];
 
