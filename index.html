@@ -156,6 +156,10 @@
   .menu{margin-top:14px;padding:16px;background:#faf5ee;border-radius:6px;display:none}
   .menu.visible{display:block}
   .etq{font-size:14px;letter-spacing:2px;text-transform:uppercase;color:var(--suave);margin-bottom:10px}
+  .etq2{font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:var(--suave);margin:16px 0 8px}
+  .casilla{display:inline-flex;align-items:center;gap:8px;font-size:17px;cursor:pointer;user-select:none}
+  .caja-ck{width:20px;height:20px;border:1px solid #c9ab92;border-radius:4px;background:#fff;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:14px}
+  .caja-ck.on{background:var(--terracota);border-color:var(--terracota)}
   .alergias{width:100%;margin-top:14px;font:inherit;font-size:17px;padding:9px 11px;border:1px solid #dcc6b1;border-radius:4px;background:#fff;color:var(--tinta)}
   .continuar{display:block;margin:14px 0 0 auto;font:inherit;font-size:17px;border:1px solid var(--terracota);background:#fff;color:var(--terracota);border-radius:30px;padding:7px 20px;cursor:pointer}
   .enviar{display:block;width:100%;margin-top:20px;font:inherit;font-size:20px;letter-spacing:1px;
@@ -545,12 +549,12 @@ function iniciar(){
     ep.classList.add('visible');
   }
 
+  function etqMenu(m){ return m === DATA.menus[0] ? 'Estándar (lácteo / pescado)' : m; }
   function detalle(p){
     if (p.asistencia === NO) return 'No asistirá';
     if (p.asistencia !== FIESTA) return 'Solo Jupá';
-    var extra = [p.menu || DATA.menus[0]];
-    if (p.celiaco && extra.indexOf('Celíaco') < 0) extra.push('Celíaco');
-    if (p.jalab && extra.indexOf('Jalav Israel') < 0) extra.push('Jalav Israel');
+    var extra = [etqMenu(p.menu || DATA.menus[0])];
+    if (p.celiaco) extra.push('Celíaco');
     if (p.alergias) extra.push(p.alergias);
     return 'Jupá y fiesta · ' + extra.join(' · ');
   }
@@ -603,9 +607,9 @@ function iniciar(){
 
     DATA.nombres.forEach(function(nombre, i){
       var pv = previas[nombre] || {};
-      var menuPrev = pv.menu || (pv.jalab ? 'Jalav Israel' : (pv.celiaco ? 'Celíaco' : ''));
       var st = estado[nombre] = { nombre: nombre, asistencia: pv.asistencia || '',
-        menu: DATA.menus.indexOf(menuPrev) >= 0 ? menuPrev : DATA.menus[0], alergias: pv.alergias || '' };
+        menu: DATA.menus.indexOf(pv.menu) >= 0 ? pv.menu : DATA.menus[0],
+        celiaco: !!pv.celiaco || pv.menu === 'Celíaco', alergias: pv.alergias || '' };
       st.listo = !!st.asistencia && OPC.some(function(o){ return o[0] === st.asistencia; });
       var p = el('div','persona'), cab = el('div','cab'), res = el('div','res'), cuerpo = el('div','cuerpo');
       cab.appendChild(el('div','nombre', nombre)); cab.appendChild(res);
@@ -630,11 +634,16 @@ function iniciar(){
       menuBox.appendChild(el('div','etq','Menú para la fiesta'));
       var pm = el('div','pildoras');
       DATA.menus.forEach(function(m){
-        var b = el('button','pildora' + (st.menu === m ? ' on' : ''), m); b.type = 'button';
+        var b = el('button','pildora' + (st.menu === m ? ' on' : ''), etqMenu(m)); b.type = 'button';
         b.onclick = function(){ st.menu = m; Array.prototype.forEach.call(pm.children, function(x){ x.classList.remove('on'); }); b.classList.add('on'); };
         pm.appendChild(b);
       });
       menuBox.appendChild(pm);
+      menuBox.appendChild(el('div','etq2','Además'));
+      var ck = el('label','casilla'), cb = el('span','caja-ck' + (st.celiaco ? ' on' : ''), st.celiaco ? '✓' : '');
+      ck.appendChild(cb); ck.appendChild(document.createTextNode('Celíaco (sin gluten)'));
+      ck.onclick = function(){ st.celiaco = !st.celiaco; cb.classList.toggle('on', st.celiaco); cb.textContent = st.celiaco ? '✓' : ''; };
+      menuBox.appendChild(ck);
       var al = document.createElement('input'); al.className = 'alergias'; al.placeholder = 'Otras alergias o comentarios (opcional)';
       al.value = st.alergias; al.maxLength = 300; al.oninput = function(){ st.alergias = al.value; };
       menuBox.appendChild(al);
@@ -659,7 +668,7 @@ function iniciar(){
       var lista = DATA.nombres.map(function(n){
         var s = estado[n], f = s.asistencia === FIESTA;
         return { nombre: n, asistencia: s.asistencia, menu: f ? s.menu : '',
-          celiaco: f && s.menu === 'Celíaco', jalab: f && s.menu === 'Jalav Israel', alergias: f ? s.alergias : '' };
+          celiaco: f && !!s.celiaco, jalab: false, alergias: f ? s.alergias : '' };
       });
       btn.disabled = true; msg.className = 'estado'; msg.textContent = 'Enviando…';
       var ok = function(){ DATA.previas = lista; actualizarEstado(); construir(false); window.scrollTo({top:0, behavior:'smooth'}); verRespuesta(true); };
