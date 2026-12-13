@@ -694,7 +694,7 @@ function iniciar(){
       var cp = el('button', null, 'Copiar'); cp.type = 'button';
       cp.onclick = function(){ try { navigator.clipboard.writeText(DATA.codigoFalabella); cp.textContent = 'Copiado'; } catch(e){} };
       c.appendChild(cp); s4.appendChild(c);
-      if (DATA.linkFalabella) { var l2 = el('div','links'); var a = el('a', null, 'Ir a Falabella Novios'); a.href = DATA.linkFalabella; a.target = '_blank'; l2.appendChild(a); s4.appendChild(l2); }
+      if (DATA.linkFalabella) { var l2 = el('div','links'); var a = el('a', null, 'Ir a Novios Falabella'); a.href = DATA.linkFalabella; a.target = '_blank'; l2.appendChild(a); s4.appendChild(l2); }
       box.appendChild(s4);
     }
   }
